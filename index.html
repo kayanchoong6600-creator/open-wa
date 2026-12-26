@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>打开 WhatsApp Business</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#e3f3fc;color:#17324a;font:17px/1.5 -apple-system,"PingFang SC",sans-serif;text-align:center}h1{font-size:26px;margin:0}p{margin:0 0 8px}a,button{display:block;width:min(320px,100%);margin:0 auto;padding:14px;border:1px solid #8fc6e4;border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:650;text-decoration:none}#b{background:#ffd35c;border-color:#d99a00;font-size:20px;padding:20px}</style></head><body>
+<h1 id="n"></h1><p id="t">按下面打开对话。</p><a id="b">打开 WhatsApp Business</a><a id="w">普通 WhatsApp</a><button id="c">复制号码</button>
+<script>
+/* 号码只在 # 后面，浏览器不会把它送给任何网站 */
+const $ = i => document.getElementById(i);
+function show() {
+  const n = (/^#(\d{8,15})$/.exec(location.hash) || [])[1]; for (const i of ["b", "w", "c"]) $(i).hidden = !n;
+  if (!n) { $("n").textContent = "没有号码"; $("t").textContent = "请回去再按一次。"; for (const i of ["b", "w", "c"]) $(i).style.display = "none"; return; }
+  $("n").textContent = "+" + n; $("b").href = "whatsapp-smb://send?phone=" + n; $("w").href = "https://wa.me/" + n;
+  $("c").onclick = async () => { try { await navigator.clipboard.writeText("+" + n); $("c").textContent = "复制了"; } catch { $("c").textContent = "请按住上面的号码复制"; } };
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) location.href = $("b").href;
+}
+show(); addEventListener("hashchange", () => location.reload());
+</script></body></html>
